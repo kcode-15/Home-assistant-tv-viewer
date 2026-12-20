@@ -1,0 +1,11 @@
+{
+  "id": "com.homeassistant.lgviewer",
+  "version": "1.0.4",
+  "vendor": "kcode-15",
+  "type": "web",
+  "main": "index.html",
+  "title": "LG Home Assistant Viewer",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "requiredACG": []
+}

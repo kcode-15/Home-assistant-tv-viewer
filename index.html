@@ -1,0 +1,207 @@
+<!--
+Copyright (c) 2024 LG Electronics Inc.
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>LG Home Assistant Viewer</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #111827;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    #app {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .panel {
+      text-align: center;
+      max-width: 750px;
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 90px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #9ca3af;
+      font-size: 23px;
+    }
+
+    .address {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 25px;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      color: #38bdf8;
+      font-size: 19px;
+    }
+
+    .status {
+      margin-top: 35px;
+      color: #9ca3af;
+      font-size: 19px;
+    }
+
+    .loader {
+      width: 35px;
+      height: 35px;
+      margin: 25px auto;
+      border: 4px solid #374151;
+      border-top: 4px solid #38bdf8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 16px 35px;
+      background: #03a9f4;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    button:focus {
+      outline: 4px solid white;
+      outline-offset: 5px;
+    }
+
+    #error {
+      display: none;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer .credit {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main id="app">
+    <section class="panel">
+
+      <div class="logo">🏠</div>
+
+      <h1>Home Assistant</h1>
+
+      <div class="subtitle">
+        LG Smart TV Viewer
+      </div>
+
+      <div class="address">
+        192.168.68.56:8123
+      </div>
+
+      <div id="loading">
+        <div class="loader"></div>
+        <div class="status">
+          Starting Home Assistant Viewer...
+        </div>
+      </div>
+
+      <div id="error">
+        <div class="status">
+          Unable to open Home Assistant.
+        </div>
+
+        <button id="retry" autofocus>
+          Retry connection
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    LG Home Assistant Viewer · Version nano 1.0.1
+    <br>
+    <span class="credit">By kcode-15</span>
+  </footer>
+
+  <script>
+    const HA_URL = "http://192.168.68.56:8123";
+
+    const loading = document.getElementById("loading");
+    const error = document.getElementById("error");
+
+    function connect() {
+      loading.style.display = "block";
+      error.style.display = "none";
+
+      window.location.assign(HA_URL);
+    }
+
+    document.getElementById("retry")
+      .addEventListener("click", connect);
+
+    document.addEventListener("keydown", event => {
+      if (
+        event.key === "Enter" &&
+        error.style.display !== "none"
+      ) {
+        connect();
+      }
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(connect, 1200);
+    });
+  </script>
+
+</body>
+</html>
+
